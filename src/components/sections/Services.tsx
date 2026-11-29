@@ -8,7 +8,7 @@ const services = [
     icon: Truck,
     title: "Arriendo de Camiones Aljibe",
     desc: "Flota disponible para faenas, obras, mineras, eventos y emergencias. Distintas capacidades según tu necesidad.",
-    features: ["Diversas capacidades", "Operadores capacitados", "Contratos flexibles", "Cobertura nacional"],
+    features: ["Diversas capacidades", "Operadores capacitados", "Contratos flexibles", "Toda la Región Metropolitana"],
     cta: "Hola, necesito arrendar un camión aljibe",
   },
   {

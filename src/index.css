@@ -66,14 +66,19 @@
   html, body {
     @apply bg-background text-foreground font-body;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    width: 100%;
   }
   h1, h2, h3, h4 {
     @apply font-display;
   }
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 }
 
@@ -87,6 +92,7 @@
   .shadow-glow { box-shadow: var(--shadow-glow); }
   .shadow-float { box-shadow: var(--shadow-float); }
   .transition-smooth { transition: var(--transition-smooth); }
+  .coin-paused, .coin-paused * { animation-play-state: paused !important; }
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }

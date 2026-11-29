@@ -18,14 +18,14 @@ const Navbar = () => {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-smooth ${
-        scrolled ? "bg-background/90 backdrop-blur-lg shadow-card-soft" : "bg-transparent"
+        scrolled ? "bg-background/95 shadow-card-soft" : "bg-transparent"
       }`}
     >
       <div className="container flex items-center justify-between py-4">
@@ -40,7 +40,7 @@ const Navbar = () => {
               Transportes Dial
             </span>
             <span className={`text-[10px] uppercase tracking-widest ${scrolled ? "text-muted-foreground" : "text-white/80"}`}>
-              Agua Potable · Chile
+              Agua Potable · R. Metropolitana
             </span>
           </div>
         </a>

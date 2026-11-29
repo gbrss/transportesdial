@@ -4,7 +4,7 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/Scroll
 const benefits = [
   { icon: Zap, title: "Rapidez", text: "Respuesta inmediata y entregas en el menor tiempo posible." },
   { icon: BadgeCheck, title: "Cumplimiento", text: "Honramos cada compromiso de horarios y volúmenes." },
-  { icon: MapPin, title: "Cobertura", text: "Servicio en zonas urbanas y rurales a lo largo de Chile." },
+  { icon: MapPin, title: "Cobertura", text: "Servicio en zonas urbanas y rurales de toda la Región Metropolitana." },
   { icon: HeartHandshake, title: "Atención personalizada", text: "Te asesoramos según las necesidades reales de tu proyecto." },
 ];
 
@@ -25,7 +25,7 @@ const Benefits = () => (
       <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" stagger={0.12}>
         {benefits.map((b) => (
           <StaggerItem key={b.title} variant="fadeBlur">
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-7 transition-smooth hover:bg-white/10 hover:-translate-y-1">
+            <div className="bg-white/10 border border-white/10 rounded-2xl p-7 transition-smooth hover:bg-white/10 hover:-translate-y-1">
               <div className="h-14 w-14 rounded-2xl bg-gradient-primary flex items-center justify-center mb-5 shadow-glow">
                 <b.icon className="h-7 w-7 text-primary-foreground" />
               </div>

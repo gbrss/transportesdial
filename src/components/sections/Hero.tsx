@@ -1,11 +1,22 @@
+import { useEffect, useRef, useState } from "react";
 import logo from "@/assets/logo-transportes-dial.png";
 import heroTruck from "@/assets/hero-truck.jpg";
 import { MessageCircle, ArrowRight } from "lucide-react";
 
 const WHATSAPP_URL = "https://wa.me/56952076192?text=Hola%20Transportes%20Dial%2C%20necesito%20una%20cotizaci%C3%B3n";
 
-const Hero = () => (
-  <section id="inicio" className="relative min-h-screen flex items-center overflow-hidden">
+const Hero = () => {
+  const ref = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+  <section ref={ref} id="inicio" className="relative min-h-screen flex items-center overflow-hidden">
     <div className="absolute inset-0">
       <img
         src={heroTruck}
@@ -19,9 +30,9 @@ const Hero = () => (
 
     <div className="container relative z-10 py-32 flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
       <div className="max-w-3xl animate-fade-up lg:flex-1 order-2 lg:order-1">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md px-4 py-2 text-sm font-medium text-white border border-white/20 mb-6">
+        <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white border border-white/20 mb-6">
           <span className="h-2 w-2 rounded-full bg-primary-glow animate-pulse" />
-          Servicio disponible en todo Chile
+          Servicio disponible en toda la Región Metropolitana
         </span>
 
         <h1 className="font-display font-extrabold text-white text-4xl sm:text-5xl lg:text-7xl leading-[1.05] tracking-tight mb-6">
@@ -32,7 +43,7 @@ const Hero = () => (
         </h1>
 
         <p className="text-lg sm:text-xl text-white/90 max-w-2xl mb-10 leading-relaxed">
-          Arriendo de camiones aljibe y abastecimiento de agua potable con cobertura nacional, rapidez de respuesta y atención personalizada.
+          Arriendo de camiones aljibe y abastecimiento de agua potable en toda la Región Metropolitana, con rapidez de respuesta y atención personalizada.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">
@@ -47,7 +58,7 @@ const Hero = () => (
           </a>
           <a
             href="#servicios"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/30 px-7 py-4 text-base font-semibold text-white transition-smooth hover:bg-white/20"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-white/15 border border-white/30 px-7 py-4 text-base font-semibold text-white transition-smooth hover:bg-white/20"
           >
             Ver servicios
             <ArrowRight className="h-5 w-5" />
@@ -58,7 +69,7 @@ const Hero = () => (
           {[
             { n: "+10", l: "Años de experiencia" },
             { n: "24/7", l: "Disponibilidad" },
-            { n: "100%", l: "Cobertura nacional" },
+            { n: "RM", l: "Región Metropolitana" },
           ].map((s) => (
             <div key={s.l}>
               <div className="font-display text-2xl sm:text-3xl font-bold text-white">{s.n}</div>
@@ -69,15 +80,15 @@ const Hero = () => (
       </div>
 
       <div
-        className="order-1 lg:order-2 relative shrink-0 h-48 w-48 sm:h-64 sm:w-64 lg:h-80 lg:w-80 animate-coin-float"
+        className={`order-1 lg:order-2 relative shrink-0 h-48 w-48 sm:h-64 sm:w-64 lg:h-80 lg:w-80 animate-coin-float ${visible ? "" : "coin-paused"}`}
         style={{ perspective: "1000px" }}
         aria-hidden="true"
       >
         <span className="absolute inset-0 rounded-full border-2 border-primary-glow/60 animate-coin-ring" />
         <span className="absolute inset-0 rounded-full border-2 border-primary-glow/40 animate-coin-ring [animation-delay:1.5s]" />
-        <div className="absolute inset-0 rounded-full bg-primary-glow/30 blur-3xl" />
-        <div className="relative h-full w-full animate-coin-spin motion-reduce:animate-none" style={{ transformStyle: "preserve-3d" }}>
-          <div className="absolute inset-0 rounded-full overflow-hidden ring-4 ring-white/30 shadow-[0_0_60px_hsl(var(--primary-glow)/0.6)]" style={{ backfaceVisibility: "hidden" }}>
+        <div className="absolute -inset-8 rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--primary-glow) / 0.35) 0%, transparent 65%)" }} />
+        <div className="relative h-full w-full animate-coin-spin motion-reduce:animate-none" style={{ transformStyle: "preserve-3d", willChange: "transform" }}>
+          <div className="absolute inset-0 rounded-full overflow-hidden ring-4 ring-white/30" style={{ backfaceVisibility: "hidden" }}>
             <img src={logo} alt="" className="h-full w-full object-cover scale-[1.14]" />
             <span className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent animate-coin-shine" />
           </div>
@@ -89,6 +100,7 @@ const Hero = () => (
       </div>
     </div>
   </section>
-);
+  );
+};
 
 export default Hero;

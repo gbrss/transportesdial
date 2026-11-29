@@ -12,11 +12,11 @@ const Footer = () => (
             <img src={logo} alt="Logo Transportes Dial" className="h-12 w-12 rounded-full object-cover shadow-glow" />
             <div>
               <div className="font-display font-bold text-lg">Transportes Dial</div>
-              <div className="text-[10px] uppercase tracking-widest text-white/60">Agua Potable · Chile</div>
+              <div className="text-[10px] uppercase tracking-widest text-white/60">Agua Potable · R. Metropolitana</div>
             </div>
           </div>
           <p className="text-white/70 text-sm leading-relaxed">
-            Arriendo de camiones aljibe y abastecimiento de agua potable con cobertura nacional.
+            Arriendo de camiones aljibe y abastecimiento de agua potable en la Región Metropolitana.
           </p>
         </div>
 
@@ -66,7 +66,7 @@ const Footer = () => (
 
       <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-white/60">
         <p>© {new Date().getFullYear()} Transportes Dial. Todos los derechos reservados.</p>
-        <p>Servicio de agua potable y camiones aljibe en Chile.</p>
+        <p>Servicio de agua potable y camiones aljibe en la Región Metropolitana.</p>
       </div>
     </div>
     </ScrollReveal>

@@ -12,7 +12,7 @@ const About = () => (
               Especialistas en transporte y abastecimiento de agua potable
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-              En <strong className="text-foreground">Transportes Dial</strong> llevamos más de una década entregando soluciones confiables de agua potable a hogares, empresas, faenas y proyectos en todo Chile. Operamos con una flota moderna de camiones aljibe certificados y personal altamente capacitado.
+              En <strong className="text-foreground">Transportes Dial</strong> llevamos más de una década entregando soluciones confiables de agua potable a hogares, empresas, faenas y proyectos en toda la Región Metropolitana. Operamos con una flota moderna de camiones aljibe certificados y personal altamente capacitado.
             </p>
             <p className="text-muted-foreground leading-relaxed">
               Nos comprometemos con cada cliente: tiempos de entrega cumplidos, agua de calidad garantizada y atención cercana en cada servicio.
