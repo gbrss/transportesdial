@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo-transportes-dial.png.asset.json";
+import logo from "@/assets/logo-transportes-dial.png";
 
 const links = [
   { href: "#nosotros", label: "Nosotros" },
@@ -31,7 +31,7 @@ const Navbar = () => {
       <div className="container flex items-center justify-between py-4">
         <a href="#inicio" className="flex items-center gap-3 group">
           <img
-            src={logo.url}
+            src={logo}
             alt="Logo Transportes Dial"
             className="h-12 w-12 rounded-full object-cover shadow-elegant transition-smooth group-hover:scale-110"
           />
