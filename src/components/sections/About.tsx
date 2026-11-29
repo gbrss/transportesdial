@@ -1,4 +1,5 @@
 import { Droplets, ShieldCheck, Truck } from "lucide-react";
+import { media } from "@/assets/media";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
 
 const About = () => (
@@ -17,6 +18,24 @@ const About = () => (
             <p className="text-muted-foreground leading-relaxed">
               Nos comprometemos con cada cliente: tiempos de entrega cumplidos, agua de calidad garantizada y atención cercana en cada servicio.
             </p>
+            <div className="group relative mt-8 overflow-hidden rounded-3xl shadow-elegant">
+              <img
+                src={media.flotaPatio.src}
+                srcSet={media.flotaPatio.srcSet}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                alt={media.flotaPatio.alt}
+                loading="lazy"
+                decoding="async"
+                width={media.flotaPatio.width}
+                height={media.flotaPatio.height}
+                className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary-deep/70 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-primary-deep shadow-float">
+                <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+                Flota propia · Región Metropolitana
+              </div>
+            </div>
           </div>
         </ScrollReveal>
 

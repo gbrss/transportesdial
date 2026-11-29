@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import logo from "@/assets/logo-transportes-dial.png";
-import heroTruck from "@/assets/hero-truck.jpg";
+import { media } from "@/assets/media";
 import { MessageCircle, ArrowRight } from "lucide-react";
 
 const WHATSAPP_URL = "https://wa.me/56952076192?text=Hola%20Transportes%20Dial%2C%20necesito%20una%20cotizaci%C3%B3n";
@@ -17,15 +17,24 @@ const Hero = () => {
   }, []);
   return (
   <section ref={ref} id="inicio" className="relative min-h-screen flex items-center overflow-hidden">
-    <div className="absolute inset-0">
-      <img
-        src={heroTruck}
-        alt="Camión aljibe de Transportes Dial en cordillera chilena"
-        width={1920}
-        height={1080}
-        className="h-full w-full object-cover"
-      />
-      <div className="absolute inset-0 bg-gradient-hero" />
+    <div className={`absolute inset-0 bg-primary-deep ${visible ? "" : "coin-paused"}`}>
+      {[media.flotaPatio, media.freightlinerFrente, media.mercedesL1624].map((img, i) => (
+        <img
+          key={img.src}
+          src={img.src}
+          srcSet={img.srcSet}
+          sizes="100vw"
+          alt={i === 0 ? img.alt : ""}
+          aria-hidden={i !== 0}
+          width={img.width}
+          height={img.height}
+          fetchPriority={i === 0 ? "high" : "low"}
+          decoding="async"
+          className={`absolute inset-0 h-full w-full object-cover animate-hero-slide will-change-[transform,opacity] ${i > 0 ? "motion-reduce:hidden" : "motion-reduce:animate-none"}`}
+          style={{ animationDelay: `${[-1, 5, 11][i]}s`, transformOrigin: ["60% 50%", "40% 50%", "55% 60%"][i] }}
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-b from-primary-deep/85 via-primary-deep/60 to-primary-deep/90 lg:bg-gradient-to-r lg:from-primary-deep/90 lg:via-primary-deep/55 lg:to-primary-deep/15" />
     </div>
 
     <div className="container relative z-10 py-32 flex flex-col lg:flex-row items-center gap-12 lg:gap-8">

@@ -1,3 +1,4 @@
+import { media } from "@/assets/media";
 import { Zap, BadgeCheck, MapPin, HeartHandshake } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ScrollReveal";
 
@@ -10,6 +11,7 @@ const benefits = [
 
 const Benefits = () => (
   <section id="beneficios" className="py-24 bg-gradient-deep relative overflow-hidden">
+    <img src={media.flotaCielo.src} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-[0.12] mix-blend-luminosity" />
     <div className="absolute inset-0 opacity-10">
       <div className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-primary-glow blur-3xl" />
       <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-accent blur-3xl" />

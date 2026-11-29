@@ -62,6 +62,13 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        "hero-slide": {
+          "0%": { opacity: "0", transform: "scale(1.04)" },
+          "5%": { opacity: "1" },
+          "33%": { opacity: "1", transform: "scale(1.15)" },
+          "38%": { opacity: "0", transform: "scale(1.16)" },
+          "100%": { opacity: "0", transform: "scale(1.16)" },
+        },
         "coin-spin": { "0%": { transform: "rotateY(0deg)" }, "100%": { transform: "rotateY(360deg)" } },
         "coin-float": { "0%,100%": { transform: "translateY(0)" }, "50%": { transform: "translateY(-18px)" } },
         "coin-shine": { "0%": { transform: "translateX(-120%) skewX(-20deg)" }, "60%,100%": { transform: "translateX(220%) skewX(-20deg)" } },
@@ -70,6 +77,7 @@ export default {
         "accordion-up": { from: { height: "var(--radix-accordion-content-height)" }, to: { height: "0" } },
       },
       animation: {
+        "hero-slide": "hero-slide 18s linear infinite",
         "coin-spin": "coin-spin 7s cubic-bezier(0.45,0,0.55,1) infinite",
         "coin-float": "coin-float 5s ease-in-out infinite",
         "coin-shine": "coin-shine 3.5s ease-in-out infinite",
