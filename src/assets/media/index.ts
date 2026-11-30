@@ -20,6 +20,22 @@ import freightlinerFrenteFull from "./freightliner-frente.webp";
 import freightlinerFrenteSm from "./freightliner-frente-sm.webp";
 import bombaTraseraFull from "./bomba-trasera.webp";
 import bombaTraseraSm from "./bomba-trasera-sm.webp";
+import bombaEstanqueVwFull from "./bomba-estanque-vw.webp";
+import bombaEstanqueVwSm from "./bomba-estanque-vw-sm.webp";
+import vwMontanaFull from "./vw-montana.webp";
+import vwMontanaSm from "./vw-montana-sm.webp";
+import vwPatioFull from "./vw-patio.webp";
+import vwPatioSm from "./vw-patio-sm.webp";
+import servicioNocturnoFull from "./servicio-nocturno.webp";
+import servicioNocturnoSm from "./servicio-nocturno-sm.webp";
+import flotaLineasFull from "./flota-lineas.webp";
+import flotaLineasSm from "./flota-lineas-sm.webp";
+import llenadoPlazaFull from "./llenado-plaza.webp";
+import llenadoPlazaSm from "./llenado-plaza-sm.webp";
+import llenadoEstanqueFull from "./llenado-estanque.webp";
+import llenadoEstanqueSm from "./llenado-estanque-sm.webp";
+import llenadoEstanqueVerticalFull from "./llenado-estanque-vertical.webp";
+import llenadoEstanqueVerticalSm from "./llenado-estanque-vertical-sm.webp";
 
 export interface Photo { src: string; srcSet: string; width: number; height: number; alt: string }
 
@@ -35,4 +51,12 @@ export const media: Record<string, Photo> = {
   aljibeLateral: { src: aljibeLateralFull, srcSet: `${aljibeLateralSm} 640w, ${aljibeLateralFull} 1280w`, width: 1280, height: 720, alt: "Vista lateral de un camión aljibe de tres ejes" },
   freightlinerFrente: { src: freightlinerFrenteFull, srcSet: `${freightlinerFrenteSm} 640w, ${freightlinerFrenteFull} 1280w`, width: 1280, height: 720, alt: "Frente de un Freightliner verde con estanque aljibe" },
   bombaTrasera: { src: bombaTraseraFull, srcSet: `${bombaTraseraSm} 640w, ${bombaTraseraFull} 1280w`, width: 1280, height: 720, alt: "Bomba de carga y mangueras en la parte trasera de un aljibe" },
+  bombaEstanqueVw: { src: bombaEstanqueVwFull, srcSet: `${bombaEstanqueVwSm} 640w, ${bombaEstanqueVwFull} 1280w`, width: 1280, height: 720, alt: "Camión aljibe Volkswagen de 10 m³ junto a las tuberías del punto de carga" },
+  vwMontana: { src: vwMontanaFull, srcSet: `${vwMontanaSm} 640w, ${vwMontanaFull} 1280w`, width: 1280, height: 720, alt: "Camión aljibe Volkswagen con la cordillera de fondo" },
+  vwPatio: { src: vwPatioFull, srcSet: `${vwPatioSm} 640w, ${vwPatioFull} 1280w`, width: 1280, height: 720, alt: "Vista lateral de un camión aljibe Volkswagen estacionado" },
+  servicioNocturno: { src: servicioNocturnoFull, srcSet: `${servicioNocturnoSm} 640w, ${servicioNocturnoFull} 1280w`, width: 1280, height: 720, alt: "Servicio de abastecimiento nocturno con bomba de carga" },
+  flotaLineas: { src: flotaLineasFull, srcSet: `${flotaLineasSm} 640w, ${flotaLineasFull} 1280w`, width: 1280, height: 720, alt: "Camiones aljibe alineados en el punto de carga" },
+  llenadoPlaza: { src: llenadoPlazaFull, srcSet: `${llenadoPlazaSm} 640w, ${llenadoPlazaFull} 1280w`, width: 1280, height: 720, alt: "Camión aljibe llenando un estanque de agua potable certificada" },
+  llenadoEstanque: { src: llenadoEstanqueFull, srcSet: `${llenadoEstanqueSm} 640w, ${llenadoEstanqueFull} 1280w`, width: 1280, height: 960, alt: "Llenado de estanque con bomba y manguera desde el camión aljibe" },
+  llenadoEstanqueVertical: { src: llenadoEstanqueVerticalFull, srcSet: `${llenadoEstanqueVerticalSm} 400w, ${llenadoEstanqueVerticalFull} 720w`, width: 720, height: 960, alt: "Camión aljibe abasteciendo un estanque desde la calle" },
 };

@@ -4,23 +4,42 @@ import { media } from "@/assets/media";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
-const photos = [
-  media.flotaPatio,
-  media.freightlinerVertical,
-  media.tanquesBombas,
-  media.vwAljibe,
-  media.llenadoPozo,
-  media.mercedesL1624,
-  media.tuberiasAgua,
-  media.freightlinerFrente,
-  media.aljibeLateral,
-  media.bombaTrasera,
-  media.flotaCielo,
+type Cat = "todo" | "flota" | "terreno" | "carga";
+
+const photos: { img: (typeof media)[string]; cat: Exclude<Cat, "todo"> }[] = [
+  { img: media.flotaPatio, cat: "flota" },
+  { img: media.llenadoPlaza, cat: "terreno" },
+  { img: media.freightlinerVertical, cat: "flota" },
+  { img: media.llenadoEstanque, cat: "terreno" },
+  { img: media.tanquesBombas, cat: "carga" },
+  { img: media.servicioNocturno, cat: "terreno" },
+  { img: media.vwAljibe, cat: "flota" },
+  { img: media.llenadoEstanqueVertical, cat: "terreno" },
+  { img: media.llenadoPozo, cat: "carga" },
+  { img: media.mercedesL1624, cat: "flota" },
+  { img: media.tuberiasAgua, cat: "carga" },
+  { img: media.flotaLineas, cat: "flota" },
+  { img: media.freightlinerFrente, cat: "flota" },
+  { img: media.bombaEstanqueVw, cat: "carga" },
+  { img: media.aljibeLateral, cat: "flota" },
+  { img: media.bombaTrasera, cat: "terreno" },
+  { img: media.vwMontana, cat: "flota" },
+  { img: media.flotaCielo, cat: "flota" },
+  { img: media.vwPatio, cat: "flota" },
+];
+
+const tabs: { id: Cat; label: string }[] = [
+  { id: "todo", label: "Todo" },
+  { id: "flota", label: "Flota" },
+  { id: "terreno", label: "En terreno" },
+  { id: "carga", label: "Punto de carga" },
 ];
 
 const Gallery = () => {
+  const [cat, setCat] = useState<Cat>("todo");
   const [open, setOpen] = useState<number | null>(null);
-  const go = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length)), []);
+  const list = photos.filter((p) => cat === "todo" || p.cat === cat).map((p) => p.img);
+  const go = useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + list.length) % list.length)), [list.length]);
 
   useEffect(() => {
     if (open === null) return;
@@ -32,7 +51,7 @@ const Gallery = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, go]);
 
-  const current = open !== null ? photos[open] : null;
+  const current = open !== null ? list[open] : null;
 
   return (
     <section id="galeria" className="py-24 bg-background">
@@ -44,9 +63,24 @@ const Gallery = () => {
           </h2>
         </ScrollReveal>
 
+        <div className="mb-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filtrar fotos">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={cat === t.id}
+              onClick={() => setCat(t.id)}
+              className={`rounded-full px-5 py-2 text-sm font-semibold transition-smooth ${cat === t.id ? "bg-gradient-primary text-primary-foreground shadow-elegant" : "bg-secondary text-primary-deep hover:bg-secondary/70"}`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
         <div className="columns-2 lg:columns-3 gap-3 sm:gap-5">
-          {photos.map((img, i) => (
-            <ScrollReveal key={img.src} variant="scaleUp" delay={(i % 3) * 0.08} className="mb-3 sm:mb-5 break-inside-avoid">
+          {list.map((img, i) => (
+            <ScrollReveal key={`${cat}-${img.src}`} variant="scaleUp" delay={(i % 3) * 0.08} className="mb-3 sm:mb-5 break-inside-avoid">
               <button
                 type="button"
                 onClick={() => setOpen(i)}

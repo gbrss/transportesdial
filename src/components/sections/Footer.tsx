@@ -16,7 +16,7 @@ const Footer = () => (
             </div>
           </div>
           <p className="text-white/70 text-sm leading-relaxed">
-            Arriendo de camiones aljibe y abastecimiento de agua potable en la Región Metropolitana.
+            Arriendo de camiones aljibe, abastecimiento de agua potable y llenado de pozos, estanques y piscinas en la Región Metropolitana.
           </p>
         </div>
 

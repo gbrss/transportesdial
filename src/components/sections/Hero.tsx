@@ -52,7 +52,7 @@ const Hero = () => {
         </h1>
 
         <p className="text-lg sm:text-xl text-white/90 max-w-2xl mb-10 leading-relaxed">
-          Arriendo de camiones aljibe y abastecimiento de agua potable en toda la Región Metropolitana, con rapidez de respuesta y atención personalizada.
+          Arriendo de camiones aljibe, abastecimiento de agua potable y llenado de pozos, estanques y piscinas en toda la Región Metropolitana, con rapidez de respuesta y atención personalizada.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">

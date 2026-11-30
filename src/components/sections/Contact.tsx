@@ -10,6 +10,8 @@ const WHATSAPP = "https://wa.me/56952076192";
 const services = [
   "Arriendo de camiones aljibe",
   "Abastecimiento de agua potable",
+  "Llenado de pozos",
+  "Llenado de estanques",
   "Suministro para obras y construcción",
   "Llenado de piscinas",
   "Emergencias y cortes de agua",
