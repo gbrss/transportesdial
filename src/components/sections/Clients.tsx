@@ -9,10 +9,10 @@ const files = import.meta.glob("/src/assets/clients/*.{png,svg,webp,jpg,jpeg}", 
 
 const logoFor = (slug: string) => Object.entries(files).find(([path]) => path.split("/").pop()?.startsWith(slug))?.[1];
 
-const clients = [
+const clients: { name: string; slug: string; rounded?: boolean }[] = [
   { name: "Aguas Andinas", slug: "aguas-andinas" },
   { name: "Supermercados Líder", slug: "lider" },
-  { name: "Acuenta", slug: "acuenta" },
+  { name: "Acuenta", slug: "acuenta", rounded: true },
   { name: "Unisan", slug: "unisan" },
 ];
 
@@ -41,7 +41,7 @@ const Clients = () => (
                     alt={c.name}
                     loading="lazy"
                     decoding="async"
-                    className="max-h-full max-w-full object-contain opacity-80 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-105"
+                    className={`max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-110 ${c.rounded ? "rounded-xl" : ""}`}
                   />
                 ) : (
                   <span className="text-center font-display text-xl font-bold text-primary-deep/80 sm:text-2xl">{c.name}</span>
