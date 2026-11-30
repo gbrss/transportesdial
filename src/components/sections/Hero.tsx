@@ -37,42 +37,28 @@ const Hero = () => {
     <div className={`absolute inset-0 isolate z-0 bg-primary-deep ${visible ? "" : "coin-paused"}`}>
       {slides.map((img, i) => {
         const state = i === idx ? "active" : i === prev ? "prev" : "idle";
-        const move = state !== "idle";
-        const ease = "1.5s cubic-bezier(0.77, 0, 0.18, 1)";
         return (
           <div
             key={img.src}
-            className="absolute inset-0 overflow-hidden will-change-transform"
+            className="absolute inset-0 overflow-hidden will-change-[opacity]"
             style={{
               zIndex: state === "active" ? 20 : state === "prev" ? 10 : 0,
-              transform: state === "active" ? "translate3d(0,0,0)" : state === "prev" ? "translate3d(-28%,0,0)" : "translate3d(101%,0,0)",
-              transition: move && !reduced ? `transform ${ease}` : "none",
+              opacity: state === "active" ? 1 : 0,
+              transition: reduced ? "none" : "opacity 1.8s ease-in-out",
             }}
             aria-hidden={i !== 0}
           >
-            <div
-              className="absolute inset-0 will-change-transform"
-              style={{
-                transform: state === "idle" ? "translate3d(-45%,0,0)" : "translate3d(0,0,0)",
-                transition: move && !reduced ? `transform ${ease}` : "none",
-              }}
-            >
-              <img
-                src={img.src}
-                srcSet={img.srcSet}
-                sizes="100vw"
-                alt={i === 0 ? img.alt : ""}
-                width={img.width}
-                height={img.height}
-                fetchPriority={i === 0 ? "high" : "low"}
-                decoding="async"
-                className={`h-full w-full object-cover ${state === "active" && !reduced ? "animate-hero-kenburns" : ""}`}
-                style={{ transformOrigin: FOCUS[i] }}
-              />
-            </div>
-            <div
-              className="absolute inset-0 bg-primary-deep transition-opacity duration-[1500ms]"
-              style={{ opacity: state === "prev" ? 0.55 : 0 }}
+            <img
+              src={img.src}
+              srcSet={img.srcSet}
+              sizes="100vw"
+              alt={i === 0 ? img.alt : ""}
+              width={img.width}
+              height={img.height}
+              fetchPriority={i === 0 ? "high" : "low"}
+              decoding="async"
+              className={`h-full w-full object-cover will-change-transform ${state !== "idle" && !reduced ? "animate-hero-kenburns" : ""}`}
+              style={{ transformOrigin: FOCUS[i] }}
             />
           </div>
         );
