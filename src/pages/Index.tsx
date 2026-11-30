@@ -6,7 +6,7 @@ import Services from "@/components/sections/Services";
 import Benefits from "@/components/sections/Benefits";
 import VideoShowcase from "@/components/sections/VideoShowcase";
 import Gallery from "@/components/sections/Gallery";
-import Testimonials from "@/components/sections/Testimonials";
+import Clients from "@/components/sections/Clients";
 import QuoteCTA from "@/components/sections/QuoteCTA";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
@@ -21,7 +21,7 @@ const Index = () => (
       <Benefits />
       <VideoShowcase />
       <Gallery />
-      <Testimonials />
+      <Clients />
       <QuoteCTA />
       <Contact />
     </main>
