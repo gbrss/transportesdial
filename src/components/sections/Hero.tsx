@@ -5,36 +5,99 @@ import { MessageCircle, ArrowRight } from "lucide-react";
 
 const WHATSAPP_URL = "https://wa.me/56952076192?text=Hola%20Transportes%20Dial%2C%20necesito%20una%20cotizaci%C3%B3n";
 
+const slides = [media.flotaPatio, media.freightlinerFrente, media.mercedesL1624, media.flotaLineas, media.vwMontana];
+const FOCUS = ["60% 50%", "50% 55%", "45% 50%", "55% 55%", "50% 50%"];
+const INTERVAL = 6000;
+
 const Hero = () => {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(true);
+  const [[idx, prev], setPos] = useState<[number, number]>([0, -1]);
+  const [reduced, setReduced] = useState(false);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0 });
     io.observe(el);
+    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     return () => io.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!visible || reduced) return;
+    const t = setTimeout(() => setPos(([i]) => [(i + 1) % slides.length, i]), INTERVAL);
+    return () => clearTimeout(t);
+  }, [idx, visible, reduced]);
+
+  const goTo = (n: number) => n !== idx && setPos(([i]) => [n, i]);
+
   return (
   <section ref={ref} id="inicio" className="relative min-h-screen flex items-center overflow-hidden">
-    <div className={`absolute inset-0 bg-primary-deep ${visible ? "" : "coin-paused"}`}>
-      {[media.flotaPatio, media.freightlinerFrente, media.mercedesL1624].map((img, i) => (
-        <img
-          key={img.src}
-          src={img.src}
-          srcSet={img.srcSet}
-          sizes="100vw"
-          alt={i === 0 ? img.alt : ""}
-          aria-hidden={i !== 0}
-          width={img.width}
-          height={img.height}
-          fetchPriority={i === 0 ? "high" : "low"}
-          decoding="async"
-          className={`absolute inset-0 h-full w-full object-cover animate-hero-slide will-change-[transform,opacity] ${i > 0 ? "motion-reduce:hidden" : "motion-reduce:animate-none"}`}
-          style={{ animationDelay: `${[-1, 5, 11][i]}s`, transformOrigin: ["60% 50%", "40% 50%", "55% 60%"][i] }}
-        />
-      ))}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary-deep/85 via-primary-deep/60 to-primary-deep/90 lg:bg-gradient-to-r lg:from-primary-deep/90 lg:via-primary-deep/55 lg:to-primary-deep/15" />
+    <div className={`absolute inset-0 isolate z-0 bg-primary-deep ${visible ? "" : "coin-paused"}`}>
+      {slides.map((img, i) => {
+        const state = i === idx ? "active" : i === prev ? "prev" : "idle";
+        const move = state !== "idle";
+        const ease = "1.5s cubic-bezier(0.77, 0, 0.18, 1)";
+        return (
+          <div
+            key={img.src}
+            className="absolute inset-0 overflow-hidden will-change-transform"
+            style={{
+              zIndex: state === "active" ? 20 : state === "prev" ? 10 : 0,
+              transform: state === "active" ? "translate3d(0,0,0)" : state === "prev" ? "translate3d(-28%,0,0)" : "translate3d(101%,0,0)",
+              transition: move && !reduced ? `transform ${ease}` : "none",
+            }}
+            aria-hidden={i !== 0}
+          >
+            <div
+              className="absolute inset-0 will-change-transform"
+              style={{
+                transform: state === "idle" ? "translate3d(-45%,0,0)" : "translate3d(0,0,0)",
+                transition: move && !reduced ? `transform ${ease}` : "none",
+              }}
+            >
+              <img
+                src={img.src}
+                srcSet={img.srcSet}
+                sizes="100vw"
+                alt={i === 0 ? img.alt : ""}
+                width={img.width}
+                height={img.height}
+                fetchPriority={i === 0 ? "high" : "low"}
+                decoding="async"
+                className={`h-full w-full object-cover ${state === "active" && !reduced ? "animate-hero-kenburns" : ""}`}
+                style={{ transformOrigin: FOCUS[i] }}
+              />
+            </div>
+            <div
+              className="absolute inset-0 bg-primary-deep transition-opacity duration-[1500ms]"
+              style={{ opacity: state === "prev" ? 0.55 : 0 }}
+            />
+          </div>
+        );
+      })}
+      <div className="absolute inset-0 z-30 bg-gradient-to-b from-primary-deep/85 via-primary-deep/60 to-primary-deep/90 lg:bg-gradient-to-r lg:from-primary-deep/90 lg:via-primary-deep/55 lg:to-primary-deep/15" />
+
+      {!reduced && (
+        <div className="absolute right-3 top-1/2 z-40 flex -translate-y-1/2 flex-col items-end gap-3 sm:right-6" role="tablist" aria-label="Fotos del hero">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              role="tab"
+              aria-selected={i === idx}
+              aria-label={`Ver foto ${i + 1}`}
+              onClick={() => goTo(i)}
+              className="relative h-1.5 w-7 overflow-hidden rounded-full bg-white/30 sm:w-10"
+            >
+              {i === idx && (
+                <span key={idx} className="absolute inset-0 origin-left rounded-full bg-white animate-hero-progress" />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
 
     <div className="container relative z-10 py-32 flex flex-col lg:flex-row items-center gap-12 lg:gap-8">

@@ -39,7 +39,8 @@ const services = [
   },
   {
     icon: Waves,
-    photo: null,
+    photo: media.llenadoEstanqueVertical,
+    pos: "50% 62%",
     title: "Llenado de Piscinas",
     desc: "Llenado de piscinas particulares, de condominios y recreativas con agua potable, en el volumen que necesites.",
     features: ["Llenado por volumen (m³)", "Agua potable certificada", "Casas y condominios", "Cotización según tamaño"],
@@ -65,7 +66,6 @@ const Services = () => (
           <StaggerItem key={s.title} variant="scaleUp">
             <article className="group relative h-full bg-card rounded-3xl border border-border/60 shadow-card-soft transition-smooth hover:-translate-y-2 hover:shadow-elegant overflow-hidden">
               <div className="relative h-56 overflow-hidden">
-                {s.photo ? (
                   <img
                     src={s.photo.src}
                     srcSet={s.photo.srcSet}
@@ -76,17 +76,8 @@ const Services = () => (
                     width={s.photo.width}
                     height={s.photo.height}
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    style={{ objectPosition: s.pos ?? "center" }}
                   />
-                ) : (
-                  <div className="relative h-full w-full bg-gradient-primary overflow-hidden">
-                    <svg viewBox="0 0 400 224" preserveAspectRatio="none" className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-110" aria-hidden="true">
-                      <path d="M0 110 Q50 85 100 110 T200 110 T300 110 T400 110 V224 H0Z" fill="white" fillOpacity="0.18" />
-                      <path d="M0 140 Q50 115 100 140 T200 140 T300 140 T400 140 V224 H0Z" fill="white" fillOpacity="0.18" />
-                      <path d="M0 170 Q50 145 100 170 T200 170 T300 170 T400 170 V224 H0Z" fill="white" fillOpacity="0.22" />
-                    </svg>
-                    <Waves className="absolute right-6 top-6 h-20 w-20 text-white/25" strokeWidth={1.5} />
-                  </div>
-                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent" />
                 <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-[450%] transition-all duration-1000 ease-out" />
               </div>
